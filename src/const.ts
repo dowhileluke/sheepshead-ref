@@ -1,4 +1,4 @@
-import { AcornIcon, BellIcon, ClubIcon, DiamondIcon, HeartStraightIcon, LeafIcon, SpadeIcon } from '@phosphor-icons/react'
+import { AcornIcon, BoulesIcon, ClubIcon, DiamondIcon, HeartStraightIcon, LeafIcon, SpadeIcon } from '@phosphor-icons/react'
 import type { DeckConfig, Deck } from './types'
 import { list } from './functions/list'
 
@@ -20,12 +20,13 @@ const french: DeckConfig = {
 const german: DeckConfig = {
     ranks: ['A', '10', 'K', 'O', 'U', '9', '8', '7'],
     suits: ['Acorns', 'Leaves', 'Hearts', 'Bells'],
-    icons: [AcornIcon, LeafIcon, HeartStraightIcon, BellIcon],
+    icons: [AcornIcon, LeafIcon, HeartStraightIcon, BoulesIcon],
     colors:  ['text-(--black)', 'text-(--green)', 'text-(--red)', 'text-(--yellow)'],
 }
 
-const hybrid: DeckConfig = {
+const skat: DeckConfig = {
     ...french,
+    ranks: ['A', '10', 'K', 'D', 'B', '9', '8', '7'],
     colors: german.colors,
 }
 
@@ -34,10 +35,10 @@ const poker: DeckConfig = {
     colors: ['text-(--green)', 'text-(--black)', 'text-(--red)', 'text-(--blue)'],
 }
 
-export const DECK_LIST: Deck[] = ['french', 'german', 'hybrid', 'poker']
+export const DECK_LIST: Deck[] = ['french', 'german', 'skat', 'poker']
 export const LIBRARY: Record<Deck, DeckConfig> = {
     french,
     german,
-    hybrid,
+    skat,
     poker,
 }
